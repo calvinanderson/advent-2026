@@ -68,16 +68,16 @@ func analyseSquaresPlusRotation(treeMap TreeMap) int {
 				continue
 			}
 			// count back to find the same coordinates up and left of this tree and see if all four of the corners is true
-			ptrRow := row
-			ptrCol := col
-			// this checks squares on a strict grid
-			for ptrRow > 0 && ptrCol > 0 { // go diagonally up and left until either reach 0,
-				ptrCol--
-				ptrRow--
-				if treeMap[row][ptrCol] && treeMap[ptrRow][ptrCol] && treeMap[ptrRow][col] {
-					ret++
-				}
-			}
+			// ptrRow := row
+			// ptrCol := col
+			// // this checks squares on a strict grid
+			// for ptrRow > 0 && ptrCol > 0 { // go diagonally up and left until either reach 0,
+			// 	ptrCol--
+			// 	ptrRow--
+			// 	if treeMap[row][ptrCol] && treeMap[ptrRow][ptrCol] && treeMap[ptrRow][col] {
+			// 		ret++
+			// 	}
+			// }
 
 			/*
 				   col: 0 1 2 3 4
@@ -106,9 +106,7 @@ func analyseSquaresPlusRotation(treeMap TreeMap) int {
 			// chcekc against bounding box violations
 			for left := 1; left <= col; left++ {
 
-				// start at 1 or this could also coulnt the squares above
-				// TODO: above and below could be merged by too lazy rn
-				for up := 1; row-up-left >= 0 && col+up < len(line); up++ {
+				for up := 0; row-up-left >= 0 && col+up < len(line); up++ {
 
 					if treeMap[row-up][col-left] && treeMap[row-left][col+up] && treeMap[row-up-left][col-left+up] {
 						ret++
