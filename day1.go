@@ -11,7 +11,7 @@ import (
 
 func dayOne() {
 	// get day 1 input
-	file, err := os.Open("./day-1-input.txt")
+	file, err := os.Open("./data/day-1-input.txt")
 	if err != nil {
 		log.Fatal(err)
 	}
