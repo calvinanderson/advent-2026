@@ -7,6 +7,6 @@ func main() {
 	// _ = instructions
 	// fmt.Printf("\nday 2 answer 1: %v\n", dayTwo("roygbv", instructions))
 	//fmt.Printf("\nday 2.5 answer 1: %v\n", dayTwoAgain("roygbv", instructions))
-
-	dayThree()
+	//	dayThree()
+	dayFour()
 }
